@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>67 TEEN</title>
+<title>67 TEEN — L'aide aux devoirs qui ne fait pas les devoirs</title>
+<link rel="canonical" href="https://67teen.fr/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -133,13 +134,14 @@
   .landing-nav{display:flex; align-items:center; justify-content:space-between; padding:8px 2px 18px; position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--paper) 85%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);}
   .landing-nav .mark{font-family:var(--font-display); font-weight:700; font-size:1.15rem;}
   .landing-nav .mark em{font-style:normal; color:var(--accent);}
-  .landing-nav button{font-family:var(--font-body); font-weight:700; font-size:.8rem; background:var(--ink); color:var(--paper); border:none; border-radius:99px; padding:8px 16px; cursor:pointer;}
+  .landing-nav button{font-family:var(--font-body); font-weight:700; font-size:.8rem; background:var(--ink); color:var(--paper); border:none; border-radius:99px; padding:0 18px; min-height:40px; cursor:pointer;}
 
   .landing-hero{text-align:center; margin:18px 0 44px; position:relative; overflow:hidden;}
   .landing-hero .ghost-num{position:absolute; top:-.3em; right:-.05em; font-family:var(--font-display); font-weight:700; font-size:clamp(7rem,40vw,11rem); line-height:1; color:color-mix(in srgb, var(--ink) 6%, transparent); z-index:0; pointer-events:none; user-select:none;}
   .landing-hero .eyebrow{position:relative; font-family:var(--font-hand); font-size:1.25rem; color:var(--accent-strong); transform:rotate(-2deg); display:inline-block; margin-bottom:6px;}
   .landing-hero .mark{position:relative; font-family:var(--font-display); font-weight:700; font-size:clamp(3.4rem, 18vw, 6.8rem); letter-spacing:-.01em; line-height:.96;}
   .landing-hero .mark em{font-style:normal; color:var(--accent);}
+  .landing-hero h1.mark{margin:0;}
   .landing-hero .underline{position:relative; display:inline-block;}
   .landing-hero .underline svg{position:absolute; left:-3%; bottom:-.1em; width:106%; height:.5em; z-index:-1;}
   .landing-hero p{position:relative; color:var(--muted); font-size:1.18rem; margin:14px auto 0; max-width:38ch;}
@@ -149,11 +151,14 @@
   .landing-hero-actions .note svg{display:inline-block; width:52px; height:9px; vertical-align:-2px; margin-left:2px;}
 
   .landing-section{margin-bottom:40px;}
-  .landing-section .kicker{font-family:var(--font-body); font-weight:800; text-transform:uppercase; letter-spacing:.09em; font-size:.75rem; color:var(--accent); margin-bottom:10px;}
+  .landing-section .kicker{font-family:var(--font-body); font-weight:800; text-transform:uppercase; letter-spacing:.09em; font-size:.75rem; color:var(--accent-strong); margin-bottom:10px;}
   .landing-section h2{font-family:var(--font-display); font-weight:600; font-size:clamp(1.5rem,5vw,1.85rem); margin:0 0 18px;}
 
   .landing-problem{background:var(--ink); color:var(--paper); border-radius:22px; padding:30px 26px;}
-  .landing-problem .kicker{color:var(--accent);}
+  /* cette section a le fond inverse du thème : le texte orange doit suivre l'inverse */
+  .landing-problem .kicker{color:#FF7A4D;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .landing-problem .kicker{color:#BA4219;} }
+  :root[data-theme="dark"] .landing-problem .kicker{color:#BA4219;}
   .landing-problem p{font-size:1.08rem; line-height:1.68; margin-top:14px; max-width:44ch; color:color-mix(in srgb, var(--paper) 72%, transparent);}
   .landing-problem p + p{margin-top:12px;}
   .landing-problem p.big{font-family:var(--font-display); font-style:italic; font-size:clamp(1.3rem,4.4vw,1.6rem); font-weight:500; margin-top:20px; line-height:1.32; color:var(--paper);}
@@ -192,8 +197,9 @@
   .landing-trust li{flex:1 1 240px; border-left:3px solid var(--good); border-radius:0 10px 10px 0; background:color-mix(in srgb, var(--good) 7%, transparent); padding:12px 15px; font-size:.95rem;}
   .landing-trust li b{font-weight:700; display:block; margin-bottom:2px;}
   .landing-trust li span{color:var(--muted);}
-  .landing-legal-footer{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:14px;}
-  .landing-legal-footer a{color:var(--muted); font-size:.85rem; text-decoration:none;}
+  .landing-legal-footer{display:flex; justify-content:center; gap:4px 12px; flex-wrap:wrap; margin-top:14px;}
+  .landing-legal-footer a{color:var(--muted); font-size:.85rem; text-decoration:none; padding:12px 6px; display:inline-block;}
+  .landing-price .link-btn{padding:14px 18px;}
   .landing-legal-footer a:hover{color:var(--accent);}
 
   .landing-price{margin-top:24px; background:var(--paper-raised); border:1.5px solid var(--ink); border-radius:24px; padding:44px 32px 36px; text-align:center; position:relative; box-shadow:0 22px 46px -28px color-mix(in srgb, var(--ink) 45%, transparent);}
@@ -243,6 +249,9 @@
 
   .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:15px 18px; border-radius:13px; border:none; background:var(--accent); color:#fff; font-weight:700; font-size:1.03rem; cursor:pointer;}
   .btn:active{background:var(--accent-strong);}
+  /* thème sombre : l'orange est clair, le texte blanc y était presque illisible (2,6 contre 4,5 attendu) */
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn:not(.secondary):not(.ghost), :root:not([data-theme="light"]) .landing-price .tag{color:#1B211A;} }
+  :root[data-theme="dark"] .btn:not(.secondary):not(.ghost), :root[data-theme="dark"] .landing-price .tag{color:#1B211A;}
   .btn:disabled{opacity:.45; cursor:not-allowed;}
   .btn.secondary{background:var(--paper-raised); color:var(--ink); border:1px solid var(--line);}
   .btn.ghost{background:transparent; color:var(--accent-strong); font-weight:600; width:auto; padding:8px 4px;}
@@ -840,11 +849,11 @@
         '<div class="landing-hero">' +
           '<span class="ghost-num" aria-hidden="true">67</span>' +
           '<div class="eyebrow">chaque soir, entre 6 et 7</div>' +
-          '<div class="mark hero-mark">' +
+          '<h1 class="mark hero-mark">' +
             '<span class="num-pop num-pop-1">6</span>' +
             '<span class="num-pop num-pop-2">7</span> ' +
             '<span class="underline"><em class="hero-teen">TEEN</em><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2,14 C40,20 160,20 198,10" stroke="var(--marker)" stroke-width="14" fill="none" stroke-linecap="round"/></svg></span>' +
-          '</div>' +
+          '</h1>' +
           '<p class="hero-sub">L’IA qui explique, qui challenge, et qui ne fait jamais le devoir à la place de votre ado.</p>' +
           '<div class="landing-hero-actions">' +
             '<button class="btn" id="landing-hero-cta">Essayer gratuitement — 7 jours</button>' +
